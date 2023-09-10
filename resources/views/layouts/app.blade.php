@@ -90,12 +90,14 @@
                         $link_path = url_builder('route.front', explode('/', $item['link_path']));
                     @endphp
 
-                    @if (isset($item['children']))
+                    @if (isset($item['children']) && !empty($item['children']))
+                       
                         <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">{!! $item['titles'][$current_lang[0]] ?? '' !!}</a>
                             <div class="dropdown-menu shadow-sm m-0">
                                 @foreach ($item['children'] as $itemsub)
                                     @php
+                                        
                                         $linksub_path = url_builder('route.front', explode('/', $itemsub['link_path']));
                                     @endphp
                                     <a class="dropdown-item" href="{{ $linksub_path }}">{!! $itemsub['titles'][$current_lang[0]] ?? '' !!}</a>

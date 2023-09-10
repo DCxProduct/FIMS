@@ -13,6 +13,7 @@
     $extra_fields = json_decode($apidata['main']['extra_fields']??'', true);
     
     $imginfo = json_decode($apidata['main']['imginfo']);
+    
     $img = asset('public/template/img/blog/p4.jpg');
     if (!empty($imginfo[0]->file_name)) {
         // $img = $imginfo[0]->filepath;
@@ -30,13 +31,15 @@
     <div class="container">
         <div class="row g-5 align-items-center">
             <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                <img class="img-fluid" src="{{asset('public/template/images/OfficialStatistics.png')}}" alt="">
+                <img class="img-fluid" src="{{ $img }}" alt="">
             </div>
             <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
                 <div class="h-100">
                     <h1 class="display-6">{!! $title !!}</h1>
                     <p>{!! html_entity_decode($translate_field->description ?? '') !!}</p>
+                    @if(!empty($extra->externalurl))
                     <a class="btn btn-primary py-3 px-4" href="{{$extra->externalurl??'#'}}" target="_blank">@lang('dev.readmore')</a>
+                    @endif
                 </div>
             </div>
         </div>
