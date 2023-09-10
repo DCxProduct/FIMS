@@ -26,4 +26,5 @@ return [
     'loadmore' => 'Load More',
     'price' => 'Price',
     'shopnow' => 'Shop Now',
+    'download' => 'Download',
 ];

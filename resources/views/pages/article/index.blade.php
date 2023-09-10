@@ -36,7 +36,7 @@
                 <div class="h-100">
                     <h1 class="display-6">{!! $title !!}</h1>
                     <p>{!! html_entity_decode($translate_field->description ?? '') !!}</p>
-                    <a class="btn btn-primary py-3 px-4" href="{{$extra->externalurl??'#'}}" target="_blank">Read More</a>
+                    <a class="btn btn-primary py-3 px-4" href="{{$extra->externalurl??'#'}}" target="_blank">@lang('dev.readmore')</a>
                 </div>
             </div>
         </div>
@@ -75,7 +75,7 @@
                                     <div>&nbsp;&nbsp;</div>
                                     <div>
                                         <a href="{{$sub_file}}" download>
-                                        Download
+                                            @lang('dev.download')
                                         </a>
                                     </div>
                                 </div>  

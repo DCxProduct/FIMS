@@ -26,4 +26,5 @@ return [
     'loadmore' => 'បើកបន្ថែម',
     'price' => 'តម្លៃ',
     'shopnow' => 'ទិញឥឡូវ',
+    'download' => 'ទាញយក',
 ];

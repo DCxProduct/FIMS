@@ -89,12 +89,39 @@
                 <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
             <div class="h-100 d-lg-inline-flex align-items-center d-none">
-                <a class="btn btn-square rounded-circle bg-light text-primary me-2" href=""><i
-                        class="fab fa-facebook-f"></i></a>
-                <a class="btn btn-square rounded-circle bg-light text-primary me-2" href=""><i
-                        class="fab fa-twitter"></i></a>
-                <a class="btn btn-square rounded-circle bg-light text-primary me-0" href=""><i
-                        class="fab fa-linkedin-in"></i></a>
+                <div class="dropdown">
+                    <a style="border:none !important;color:#fff; background-color: #6E6E6E" class="btn dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="rounded"
+                        style="float: left; width: 20px ; height:20px; margin:-2px 5px 0 0">
+                        <img alt=""
+                            src="{{ asset('public/assets/img/lang/' . $current_lang[3]) }}"
+                            style="width:100%">
+                    </div>
+                    </a>
+                  
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        @foreach ($bankend_lang as $lang)
+                            <li>
+                                <a class="dropdown-item" href="{{ url_language($lang[0]) }}">
+                                    <div class="d-flex align-items-center">
+                                        <div>
+                                            <div class="rounded"
+                                                style="float: left; width: 20px ; height:20px;">
+                                                <img alt=""
+                                                    src="{{ asset('public/assets/img/lang/' . $lang[3]) }}"
+                                                    style="width:100%">
+                                            </div>
+                                        </div>
+                                        <div class="px-2">
+                                            {!! $lang[2] !!}
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        @endforeach
+                     
+                    </ul>
+                  </div>
             </div>
         </div>
     </nav>
