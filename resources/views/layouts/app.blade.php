@@ -108,7 +108,7 @@
                     @endif
                 @endforeach
             </div>
-            <div class="h-100 d-lg-inline-flex align-items-center d-none">
+            <div class="h-100 d-lg-inline-flex align-items-center">
                 <div class="dropdown">
                     <a style="border:none !important;color:#fff; background-color: #6E6E6E" class="btn dropdown-toggle"
                         href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown"
