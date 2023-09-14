@@ -15,7 +15,8 @@
 {{--  --}}
 <div class="container-xxl py-5 my-5" style="background-color: #06688f; border-radius: 25px;">
     <div class="container py-5">
-        <h1>Fisheries Information Management System (FIMS)</h1>
+        <h2 class="muol" style="color: #ffffff">ប្រព័ន្ធគ្រប់គ្រងព័ត៌មានជលផល</h2>
+        <h1 style="color: #ffffff">Fisheries Information Management System (FIMS)</h1>
         <!-- bn -->
         <div class="container-cards" style="margin-top: 20px;">
           <div class="search">

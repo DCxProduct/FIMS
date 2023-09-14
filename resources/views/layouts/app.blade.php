@@ -22,6 +22,35 @@
     <!-- Favicon -->
     <link href="{{ asset('public/template/img/favicon.ico') }}" rel="icon">
 
+    <style>
+        @font-face {
+        font-family: "Siemreap";
+        src: url("{{ asset('public/fonts/Siemreap-Regular.ttf') }}") format("truetype");
+        }
+
+        @font-face {
+        font-family: "oscontent";
+        src: url("{{ asset('public/fonts/khmer_os_content_regular.ttf') }}") format("truetype");
+        }
+
+        @font-face {
+        font-family: "muol";
+        src: url("{{ asset('public/fonts/khmer_os_muol_light_regular.ttf') }}") format("truetype");
+        }
+
+        .km {
+        font-family: 'oscontent', cursive;
+        }
+
+        .muol {
+        font-family: 'muol', cursive;
+        }
+
+        .en {
+        font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
