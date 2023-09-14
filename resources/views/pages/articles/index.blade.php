@@ -10,8 +10,13 @@
     <div class="container">
         <div class="row">
             <div class="col-12 col-lg-12">
-                <div class="blog-posts">
-                    @foreach ($listing_article as $item)
+               
+
+                {{--  --}}
+                <div class="container-cards">
+                    <div style="display: flex; flex-wrap: wrap; justify-content:center">
+            
+                        @foreach ($listing_article as $item)
                         @php
                             $title = $item['title'];
                             $post_date = timestamp_to_onlydate($item['post_date'] ?? date('d-m-Y H:i'));
@@ -27,32 +32,22 @@
                             }
                             
                         @endphp
-                        <div class="single-blog-post">
-                            <div class="post-featured-thumb bg-cover" style="background-image: url('{{ $img}}')"></div>
-                            <div class="post-content">
-                                <div class="post-cat">
-                                    <a href="#">{!!$categorytitle!!}</a>
-                                </div>
-                                <h2><a href="{{$link_path}}">{!! html_entity_decode($title)!!}</a></h2>
-                                <div class="post-meta">
-                                    {{-- <span><i class="fal fa-comments"></i>{{$categorytitle}}</span> --}}
-                                    <span><i class="fal fa-calendar-alt"></i>{{$post_date}}</span>
-                                </div>
-                                <p>{!! html_entity_decode($item_description)!!}</p>
-                                <div class="d-flex justify-content-between align-items-center mt-30">
-                                    <div class="author-info">
-                                        <div class="author-img" style="background-image: url('assets/img/blog/author_img.jpg')"></div>
-                                        <h5><a href="#">{{$author}}</a></h5>
-                                    </div>
-                                    <div class="post-link">
-                                        <a href="{{$link_path}}"><i class="fal fa-arrow-right"></i> Read More</a>
-                                    </div>
-                                </div>
-                            </div>
+          
+                        <div class="fims-wrapper">
+                          <div class="fims-card">
+                            <a href="{{$link_path}}">
+                              <img src="{{ $img }}" alt="" />
+                              <h5>{!! html_entity_decode($title)!!}</h5>
+                            </a>
+                          </div>
                         </div>
-                    @endforeach
-                    
-                </div>
+          
+                      @endforeach
+            
+            
+            
+                  </div>
+                {{--  --}}
                 
             </div>
             

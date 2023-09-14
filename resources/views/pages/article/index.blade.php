@@ -32,6 +32,40 @@
         <div class="row g-5 align-items-center">
             <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
                 <img class="img-fluid" src="{{ $img }}" alt="">
+
+                {{-- Section --}}
+                <div class="container-cards">
+                    <div style="display: flex; flex-wrap: wrap; justify-content:center">
+                        @foreach ($extra_fields as $subitem)
+                            @php
+                                
+                                $sub_title = $subitem['extratitle'][$current_lang[0]];
+                                $sub_value = $subitem['extravalue'][$current_lang[0]];
+        
+                                $sub_image = '';
+                                if (!empty($subitem['extrafile'][$current_lang[0]])) {
+                                    $filename = $subitem['extrafile'][$current_lang[0]];
+                                    $fileextension = fileextension ($filename);
+                                    if($fileextension=='pdf' || $fileextension='docx' || $fileextension='xlsx'){
+                                        $sub_image = $globaldata['filepath'] . $filename;
+                                    }
+                                    
+                                }
+                            @endphp
+                        @if($subitem['extratype']=='section' && !empty($sub_value))
+                        <div class="fims-wrapper">
+                            <div class="fims-card">
+                              <a href="{{$sub_value}}">
+                                <img src="{{ $sub_image }}" alt="" />
+                                <h5>{!! html_entity_decode($sub_title)!!}</h5>
+                              </a>
+                            </div>
+                          </div>
+                        @endif
+                        @endforeach
+                    </div>
+                </div>
+                {{-- end section --}}
             </div>
             <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
                 <div class="h-100">
@@ -47,6 +81,7 @@
         <div class="row g-5" style="margin-top: 10px">
             @foreach ($extra_fields as $subitem)
                 @php
+                    
                     $sub_title = $subitem['extratitle'][$current_lang[0]];
                     $sub_value = $subitem['extravalue'][$current_lang[0]];
                     $sub_file = '';
@@ -60,6 +95,7 @@
                         
                     }
                 @endphp
+            @if($subitem['extratype']=='extra')
                <div class="col-md-12 col-sm-12">
                    <div class="info-icon-item">
                        <h3>{!!html_entity_decode(html_entity_decode($sub_title))!!}</h3>
@@ -86,6 +122,7 @@
                        @endif
                    </div>
                </div>
+            @endif
             @endforeach
                {{-- <div class="col-md-6 col-sm-6">
                    <div class="info-icon-item">
