@@ -41,7 +41,7 @@
                                 
                                 $sub_title = $subitem['extratitle'][$current_lang[0]];
                                 $sub_value = $subitem['extravalue'][$current_lang[0]];
-        
+                                $sub_extratype = $subitem['extratype']??'';
                                 $sub_image = '';
                                 if (!empty($subitem['extrafile'][$current_lang[0]])) {
                                     $filename = $subitem['extrafile'][$current_lang[0]];
@@ -52,7 +52,7 @@
                                     
                                 }
                             @endphp
-                        @if($subitem['extratype']=='section' && !empty($sub_value))
+                        @if($sub_extratype=='section' && !empty($sub_value))
                         <div class="fims-wrapper">
                             <div class="fims-card">
                               <a href="{{$sub_value}}">
@@ -84,6 +84,7 @@
                     
                     $sub_title = $subitem['extratitle'][$current_lang[0]];
                     $sub_value = $subitem['extravalue'][$current_lang[0]];
+                    $sub_extratype = $subitem['extratype']??'';
                     $sub_file = '';
                     $sub_image = '';
                     if (!empty($subitem['extrafile'][$current_lang[0]])) {
@@ -95,7 +96,7 @@
                         
                     }
                 @endphp
-            @if($subitem['extratype']=='extra')
+            @if($sub_extratype=='extra')
                <div class="col-md-12 col-sm-12">
                    <div class="info-icon-item">
                        <h3>{!!html_entity_decode(html_entity_decode($sub_title))!!}</h3>
