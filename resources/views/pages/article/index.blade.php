@@ -20,7 +20,11 @@
         $img = $globaldata['filepath'] . $imginfo[0]->file_name; //$imginfo[0]->filepath;
     }
     
-    $relatedarticles = $apidata['relatedarticles'];
+    $article_medias = $apidata['$article_medias'];
+    if(!empty($article_medias)){
+        $media_0 = $article_medias[0];
+        $img = $globaldata['filepath'] . $media_0['file_name']; //$imginfo[0]->filepath;
+    }
     $index_subarticle = 0;
 @endphp
 
@@ -52,7 +56,7 @@
                                     
                                 }
                             @endphp
-                        @if($sub_extratype=='section' && !empty($sub_value))
+                        @if(($sub_extratype=='section' || $sub_extratype=='blog') && !empty($sub_value))
                         <div class="fims-wrapper">
                             <div class="fims-card">
                               <a href="{{$sub_value}}">
@@ -86,22 +90,29 @@
                     $sub_value = $subitem['extravalue'][$current_lang[0]];
                     $sub_extratype = $subitem['extratype']??'';
                     $sub_file = '';
+                    $is_download= false;
                     $sub_image = '';
+                    $fileextension = '';
                     if (!empty($subitem['extrafile'][$current_lang[0]])) {
                         $filename = $subitem['extrafile'][$current_lang[0]];
                         $fileextension = fileextension ($filename);
-                        if($fileextension=='pdf' || $fileextension='docx' || $fileextension='xlsx'){
+                        
+                        if($fileextension=='pdf' || $fileextension=='docx' || $fileextension=='xlsx'){
+                            $is_download = true;
                             $sub_file = $globaldata['filepath'] . $filename;
+                        }
+                        else{
+                            $sub_file =  $filename;
                         }
                         
                     }
                 @endphp
-            @if($sub_extratype=='extra')
+            @if($sub_extratype=='extra' || $sub_extratype=='download')
                <div class="col-md-12 col-sm-12">
                    <div class="info-icon-item">
                        <h3>{!!html_entity_decode(html_entity_decode($sub_title))!!}</h3>
-                       <p>{!!html_entity_decode(html_entity_decode($sub_value))!!}</p>
-                       @if(!empty($sub_file))
+                       <p>{!! $sub_value !!}</p>
+                       
                         <p>
                             
                                 <div style="display: flex; flex-direction:row; justify-content:flex-end">
@@ -114,13 +125,19 @@
                                     </div>
                                     <div>&nbsp;&nbsp;</div>
                                     <div>
+                                        @if($is_download)
                                         <a href="{{$sub_file}}" download>
                                             @lang('dev.download')
                                         </a>
+                                        @else
+                                        <a href="{{$sub_file}}">
+                                            @lang('dev.download')
+                                        </a>
+                                        @endif
                                     </div>
                                 </div>  
                         </p>
-                       @endif
+                       
                    </div>
                </div>
             @endif
