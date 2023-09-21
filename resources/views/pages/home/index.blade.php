@@ -35,6 +35,10 @@
             @foreach ($apidata['services'] as $itemofrecord)
               @php
                   $service_title = $itemofrecord['title'];
+                  
+                  if(!empty($itemofrecord['subtitle'])){
+                    $service_title = $itemofrecord['subtitle'];
+                  }
                   $service_translate = json_decode($itemofrecord['translate']) ;
                   $service_sd = $service_translate->shortdescription??'';
 
