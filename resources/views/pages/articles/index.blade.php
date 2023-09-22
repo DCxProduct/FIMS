@@ -19,6 +19,9 @@
                         @foreach ($listing_article as $item)
                         @php
                             $title = $item['title'];
+                            if(!empty($item['subtitle'])){
+                                $title = $item['subtitle'];
+                            }
                             $post_date = timestamp_to_onlydate($item['post_date'] ?? date('d-m-Y H:i'));
                             $author = $item['fullname'];
                             $categorytitle = $item['categorytitle'];

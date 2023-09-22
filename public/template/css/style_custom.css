@@ -8,8 +8,8 @@
 
 .fims-wrapper {
   background-color: bisque;
-  width: 140px;
-  height: 135px;
+  width: 150px;
+  height: 150px;
   display: flex;
   flex-direction: row;
   justify-content: center;
