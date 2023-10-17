@@ -26,6 +26,8 @@
         $img = $globaldata['filepath'] . $media_0['file_name']; //$imginfo[0]->filepath;
     }
     $index_subarticle = 0;
+
+    $sub_articles = $apidata['sub_articles'];
 @endphp
 
 @extends('layouts.app')
@@ -142,6 +144,106 @@
                </div>
             @endif
             @endforeach
+
+            {{-- sub article --}}
+            @foreach ($sub_articles as $item)
+                    @php
+                            // dd($item);
+                            $title = $item['title'];
+                            if(!empty($item['subtitle'])){
+                                $title = $item['subtitle'];
+                            }
+                            $post_date = timestamp_to_onlydate($item['post_date'] ?? date('d-m-Y H:i'));
+                            $author = $item['fullname'];
+                            $categorytitle = $item['categorytitle'];
+                            $item_newevent_translate = json_decode($item['translate']) ;
+                            $item_description = $item_newevent_translate->description??'';
+                            $link_path = url_builder('route.front', ['article',$item['id']]);
+                            $imginfo = json_decode($item['imginfo']);
+                            $doc = '';
+                            if(!empty($imginfo[0]->filepath)){
+                                $doc = $imginfo[0]->filepath;
+                            }
+
+                            $att_ele = json_decode($item['att_ele'], true);
+                            $subform = json_decode($item['subform'], true);
+
+                            $subextra_fields = json_decode($item['extra_fields']??'', true);
+                            
+
+                @endphp
+                <div class="col-md-12 col-sm-12">
+                    <div class="info-icon-item">
+                        <h3>{!!$title!!}</h3>
+                        <p>{!! $item_description !!}</p>
+                        <p>
+                            <ul class="list-inline">
+                                @foreach ($subform as $subitem)
+                                    @php
+                                
+                                        $sub_title = $subitem['extratitle'][$current_lang[0]];
+                                        $sub_uuid = $subitem['extrauuid']??'';
+                                        $sub_value = $att_ele[$sub_uuid]??'';
+                                    @endphp
+                                    <li class="list-inline-item">
+                                    {!!$sub_title!!}: <span class="text-primary">{!!$sub_value!!}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </p>
+                        <p>
+                            
+                                <div style="display: flex; flex-direction:row; justify-content:flex-end">
+                                    @foreach ($subextra_fields as $subitem)
+                                        @php
+                                            
+                                            $sub_title = $subitem['extratitle'][$current_lang[0]];
+                                            $sub_value = $subitem['extravalue'][$current_lang[0]];
+                                            $sub_extratype = $subitem['extratype']??'';
+                                            $sub_file = '';
+                                            $is_download= false;
+                                            $sub_image = '';
+                                            $fileextension = '';
+                                            if (!empty($subitem['extrafile'][$current_lang[0]])) {
+                                                $filename = $subitem['extrafile'][$current_lang[0]];
+                                                $fileextension = fileextension ($filename);
+                                                
+                                                if($fileextension=='pdf' || $fileextension=='docx' || $fileextension=='xlsx'){
+                                                    $is_download = true;
+                                                    $sub_file = $globaldata['filepath'] . $filename;
+                                                }
+                                                else{
+                                                    $sub_file =  $filename;
+                                                }
+                                                
+                                            }
+                                        @endphp
+                                        <div class="ps-4">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                                                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                                            </svg>
+                                        </div>
+                                        <div>&nbsp;&nbsp;</div>
+                                        <div>
+                                            @if($is_download)
+                                            <a href="{{$sub_file}}" download>
+                                                @lang('dev.download') - {!!$sub_title!!}
+                                            </a>
+                                            @else
+                                            <a href="{{$sub_file}}">
+                                                @lang('dev.download') - {!!$sub_title!!}
+                                            </a>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>  
+                        </p>
+                        
+                    </div>
+                </div>
+            @endforeach
+
                {{-- <div class="col-md-6 col-sm-6">
                    <div class="info-icon-item">
                        <img src="{{ asset('public/template/img/icons/settings.svg')}}" alt="">
