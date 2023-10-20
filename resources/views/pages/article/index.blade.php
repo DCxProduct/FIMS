@@ -166,9 +166,9 @@
                             }
 
                             $att_ele = json_decode($item['att_ele'], true);
-                            $subform = json_decode($item['subform'], true);
+                            $subform = json_decode($item['subform']??'[]', true);
 
-                            $subextra_fields = json_decode($item['extra_fields']??'', true);
+                            $subextra_fields = json_decode($item['extra_fields']??'[]', true);
                             
 
                 @endphp
