@@ -175,7 +175,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="info-icon-item">
                         <h3>{!!$title!!}</h3>
-                        <p>{!! $item_description !!}</p>
+                        <p>{!! html_entity_decode(html_entity_decode($item_description)) !!}</p>
                         <p>
                             <ul class="list-inline">
                                 @foreach ($subform as $subitem)
