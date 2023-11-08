@@ -74,8 +74,15 @@ function langConfig($request)
 
 function url_builder($routename, $path, $qstring = [], $mix = false)
 {
+    
     if (is_string($path)) {
         return $path;
+    }
+    else{
+        preg_match('/(http|ftp|mailto)/', $path[0], $matches);
+        if ($matches) {
+            return join("",$path);
+        }
     }
 
     $c = count($path);
@@ -171,7 +178,8 @@ function sanitize_filename($filename, $forceextension = "")
     return $filename;
 }/*end func*/
 
-function fileextension ($filename){
+function fileextension($filename)
+{
     $ext = pathinfo($filename, PATHINFO_EXTENSION);
     return $ext;
 }
@@ -610,13 +618,13 @@ function unauthuser()
 
 function userinfo($users)
 {
-    if(!isset($users->permission_id)){
+    if (!isset($users->permission_id)) {
         redirect($_SERVER['REQUEST_URI']);
     }
     $permission_id = $users->permission_id;
     $user_permission = App\Models\Userpermission::getpermission($permission_id);
     $profile_qry = App\Models\Userprofile::select('*')->where('id', $users->id);
-    $profile = $profile_qry->get()->toarray()[0]??[];
+    $profile = $profile_qry->get()->toarray()[0] ?? [];
     array_except($profile, ['id']);
     $permission_setting = ($user_permission) ? json_decode($user_permission->levelsetting) : [];
     $userinfo = ['id' => $users->id, 'blongto' => $users->blongto, 'permission_id' => $users->permission_id, 'name' => $users->name, 'fullname' => $users->fullname, 'group_id' => $users->group_id, 'branch_id' => $users->branch_id, 'warehouse_id' => $users->warehouse_id, 'permission_setting' => $permission_setting];
@@ -634,7 +642,7 @@ function formatID($num)
 
 function formatMoney($amount, $currency_inused = "main", $format_inuse = 'main', $withsymbol = true)
 {
-    $currency = config('currencyinfo')[$currency_inused]??[];
+    $currency = config('currencyinfo')[$currency_inused] ?? [];
     $symbol =  $currency["symbol"] ?? "$";
     $decimalCount =  config('sysconfig.numberdecimal') ?? 2;
     $decimal = config('sysconfig.decimalseparator') ?? ".";
