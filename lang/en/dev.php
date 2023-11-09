@@ -8,7 +8,7 @@ return [
     'fromthenews' => 'From the news',
     'contactus' => 'Contact Us',
     'upcomingevents' => 'Upcoming events',
-    'readmore' => 'Read More',
+    'readmore' => 'Open...',
     'removeall' => 'Remove All',
     'phonenumber' => 'Phone Number',
     'realname' => 'Real Name',

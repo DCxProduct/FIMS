@@ -8,7 +8,7 @@ return [
     'fromthenews' => 'ព័តមានអំពីយើង',
     'contactus' => 'ទំនាក់ទំនងយើងខ្ញុំ',
     'upcomingevents' => 'ព្រឹត្តិការណ៍នាពេលខាងមុខ',
-    'readmore' => 'អាន​បន្ថែម',
+    'readmore' => 'បើក...',
     'removeall' => 'លុបទាំងអស់',
     'phonenumber' => 'លេខទូរស័ព្ទ',
     'realname' => 'ឈ្មោះពិត',
