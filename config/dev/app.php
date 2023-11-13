@@ -1,6 +1,6 @@
 <?php
-$api_url = 'http://220.158.233.47/backend9/frontend/fims/fims';
-$api_df = 'http://220.158.233.47/frontend/fims/default';
+$api_url = 'http://220.158.234.214/cms9/frontend/fims/fims';
+$api_df = 'http://220.158.234.214/frontend/fims/default';
 return [
   'api_url' => $api_url,
   'api_df' => $api_df,
