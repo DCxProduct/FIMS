@@ -1,6 +1,6 @@
 <?php
-$api_url = 'http://220.158.234.214/cms9/frontend/fims/fims';
-$api_df = 'http://220.158.234.214/frontend/fims/default';
+$api_url = 'https://cms.analyticalx.org/frontend/fims/fims';
+$api_df = 'https://cms.analyticalx.org/frontend/fims/default';
 return [
   'api_url' => $api_url,
   'api_df' => $api_df,
