@@ -117,7 +117,11 @@
                 @foreach ($globaldata['mainmenu'] as $item)
                     @php
                         $link_path = url_builder('route.front', explode('/', $item['link_path']));
-                        
+                        preg_match('/(http|https|ftp|mailto)/', $item['link_path'], $matches);
+                        if ($matches) {
+                            
+                            $link_path = $item['link_path'];
+                        }
                     @endphp
 
                     @if (isset($item['children']) && !empty($item['children']))
