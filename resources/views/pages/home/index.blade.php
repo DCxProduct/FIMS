@@ -74,7 +74,7 @@
         </div>
   
            <div class="for-h2">
-            <h3 style="color: #ffffff">ទិន្នន័យជលផល - Fisheries Data Portal</h3>
+            <h3 class="muol" style="color: #ffffff">ទិន្នន័យជលផល - Fisheries Data Portal</h3>
   
            </div>
              
