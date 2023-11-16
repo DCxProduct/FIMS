@@ -81,7 +81,8 @@ function url_builder($routename, $path, $qstring = [], $mix = false)
     else{
         preg_match('/(http|https|ftp|mailto)/', $path[0], $matches);
         if ($matches) {
-            return join("",$path);
+            $path[0].= "//";
+            return join("/",$path);
         }
     }
 

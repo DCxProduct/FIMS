@@ -8,6 +8,7 @@
     // $footernote = $globaldata['footernote'];
     // $footernote_translate = json_decode($footernote['translate']);
     // $footernote_description = $footernote_translate->shortdescription ?? '';
+
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -117,11 +118,11 @@
                 @foreach ($globaldata['mainmenu'] as $item)
                     @php
                         $link_path = url_builder('route.front', explode('/', $item['link_path']));
-                        preg_match('/(http|https|ftp|mailto)/', $item['link_path'], $matches);
-                        if ($matches) {
+                        // preg_match('/(http|https|ftp|mailto)/', $item['link_path'], $matches);
+                        // if ($matches) {
                             
-                            $link_path = $item['link_path'];
-                        }
+                        //     $link_path = $item['link_path'];
+                        // }
                     @endphp
 
                     @if (isset($item['children']) && !empty($item['children']))
@@ -133,11 +134,11 @@
                                     @php
                                         
                                         $linksub_path = url_builder('route.front', explode('/', $itemsub['link_path']));
-                                        preg_match('/(http|https|ftp|mailto)/', $itemsub['link_path'], $matchessub);
-                                        if ($matchessub) {
+                                        // preg_match('/(http|https|ftp|mailto)/', $itemsub['link_path'], $matchessub);
+                                        // if ($matchessub) {
                                             
-                                            $linksub_path = $itemsub['link_path'];
-                                        }
+                                        //     $linksub_path = $itemsub['link_path'];
+                                        // }
         
                                     @endphp
                                     <a class="dropdown-item" href="{{ $linksub_path }}">{!! $itemsub['titles'][$current_lang[0]] ?? '' !!}</a>
