@@ -133,6 +133,11 @@
                                     @php
                                         
                                         $linksub_path = url_builder('route.front', explode('/', $itemsub['link_path']));
+                                        preg_match('/(http|https|ftp|mailto)/', $itemsub['link_path'], $matchessub);
+                                        if ($matchessub) {
+                                            
+                                            $linksub_path = $itemsub['link_path'];
+                                        }
         
                                     @endphp
                                     <a class="dropdown-item" href="{{ $linksub_path }}">{!! $itemsub['titles'][$current_lang[0]] ?? '' !!}</a>
