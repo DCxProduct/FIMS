@@ -18,14 +18,16 @@
         <h2 class="muol" style="color: #ffffff">ប្រព័ន្ធគ្រប់គ្រងព័ត៌មានជលផល</h2>
         <h1 style="color: #ffffff">Fisheries Information Management System (FIMS)</h1>
         <!-- bn -->
+        <form method="GET" action="{{url_builder('route.front', ['search'])}}">
         <div class="container-cards" style="margin-top: 20px;">
           <div class="search">
-            <input type="text" class="searchTerm" placeholder="Search...">
+            <input type="text" name="text" class="searchTerm" placeholder="Search...">
             <button type="submit" class="searchButton">
               <i class="fa fa-search"></i>
            </button>
          </div>
         </div>
+        </form>
        
         
         <!-- bn -->
