@@ -2,6 +2,8 @@
     $current_lang = current_lang();
     $listing_article = $apidata['listing_article'];
     $listing_article = $listing_article['data']??[];
+    $category_list = $apidata['category_list']??[];
+    // dd($category_list);
 @endphp
 @extends('layouts.app')
 @section('content')
@@ -26,6 +28,56 @@
                                 <input type="text" class="form-control" placeholder="From" aria-label="From">
                                 <span class="input-group-text">-</span>
                                 <input type="text" class="form-control" placeholder="To" aria-label="To">
+                            </div>
+
+                            <div class="mb-3">
+                                {{--  --}}
+                                <div class="accordion" id="accordionExample">
+                                    <div class="accordion-item">
+                                      <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                          Category
+                                        </button>
+                                      </h2>
+                                      <div id="collapseOne" class="accordion-collapse collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            @foreach ($category_list as $id => $label)
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="{{$id}}" name="category">
+                                                <label class="form-check-label" for="flexCheckDefault">
+                                                  {!!$label!!}
+                                                </label>
+                                              </div>
+                                            @endforeach
+                                        </div>
+                                      </div>
+                                    </div>
+                                    {{-- <div class="accordion-item">
+                                      <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                          Accordion Item #2
+                                        </button>
+                                      </h2>
+                                      <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                          <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                      <h2 class="accordion-header" id="headingThree">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                          Accordion Item #3
+                                        </button>
+                                      </h2>
+                                      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                          <strong>This is the third item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+                                        </div>
+                                      </div>
+                                    </div> --}}
+                                  </div>
+                                {{--  --}}
                             </div>
 
                               <button type="submit" class="btn btn-primary">Search</button>
