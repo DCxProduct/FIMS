@@ -3,6 +3,7 @@
     $listing_article = $apidata['listing_article'];
     $listing_article = $listing_article['data']??[];
     $category_list = $apidata['category_list']??[];
+    $cat_tree = $apidata['cat_tree']??[];
     // dd($category_list);
 @endphp
 @extends('layouts.app')
@@ -41,14 +42,15 @@
                                       </h2>
                                       <div id="collapseOne" class="accordion-collapse collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                                         <div class="accordion-body">
-                                            @foreach ($category_list as $id => $label)
+                                            {{-- @foreach ($category_list as $id => $label)
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" value="{{$id}}" name="categories[]">
                                                 <label class="form-check-label" for="flexCheckDefault">
                                                   {!!$label!!}
                                                 </label>
                                               </div>
-                                            @endforeach
+                                            @endforeach --}}
+                                            {!! CategoryCheckboxTree($cat_tree, '', 'categories[]', []) !!}
                                         </div>
                                       </div>
                                     </div>
