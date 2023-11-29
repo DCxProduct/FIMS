@@ -43,7 +43,7 @@
                                         <div class="accordion-body">
                                             @foreach ($category_list as $id => $label)
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" value="{{$id}}" name="category">
+                                                <input class="form-check-input" type="checkbox" value="{{$id}}" name="categories[]">
                                                 <label class="form-check-label" for="flexCheckDefault">
                                                   {!!$label!!}
                                                 </label>
