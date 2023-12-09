@@ -57,13 +57,17 @@ class SearchController extends Controller
         $current_lang = current_lang();
         
         $text = $request->input('text')??'';
+
+        $categories = request()->get('categories');
+        $select = isset($categories) ? $categories : [];
         
         $api_url = config('dev.app.api_url');
         $apidata = Http::withHeaders(['Accept' => 'application/json', 'Authorization' => config('dev.app.auth')])
         ->withOptions([
             'query' => [
                 'lang' => $current_lang[0],
-                'text' => $text
+                'text' => $text,
+                'categories' => $select,
 
             ]])
             ->get($api_url. "/search")

@@ -5,6 +5,9 @@
     $category_list = $apidata['category_list']??[];
     $cat_tree = $apidata['cat_tree']??[];
     // dd($category_list);
+
+    $categories = request()->get('categories');
+    $select = isset($categories) ? $categories : [];
 @endphp
 @extends('layouts.app')
 @section('content')
@@ -50,7 +53,7 @@
                                                 </label>
                                               </div>
                                             @endforeach --}}
-                                            {!! CategoryCheckboxTree($cat_tree, '', 'categories[]', []) !!}
+                                            {!! CategoryCheckboxTree($cat_tree, '', 'categories[]', $select) !!}
                                         </div>
                                       </div>
                                     </div>
