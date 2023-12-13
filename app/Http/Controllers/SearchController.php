@@ -60,6 +60,8 @@ class SearchController extends Controller
 
         $categories = request()->get('categories');
         $select = isset($categories) ? $categories : [];
+
+        $years = null!==request()->get('years')?request()->get('years'):[];
         
         $api_url = config('dev.app.api_url');
         $apidata = Http::withHeaders(['Accept' => 'application/json', 'Authorization' => config('dev.app.auth')])
@@ -68,6 +70,7 @@ class SearchController extends Controller
                 'lang' => $current_lang[0],
                 'text' => $text,
                 'categories' => $select,
+                'years' => $years,
 
             ]])
             ->get($api_url. "/search")

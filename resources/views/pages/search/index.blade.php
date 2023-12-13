@@ -4,10 +4,27 @@
     $listing_article = $listing_article['data']??[];
     $category_list = $apidata['category_list']??[];
     $cat_tree = $apidata['cat_tree']??[];
-    // dd($category_list);
+    // dd($apidata);
+    
 
     $categories = request()->get('categories');
     $select = isset($categories) ? $categories : [];
+
+    $years = $apidata['year']??[];
+    $select_years = null!==request()->get('years') ? request()->get('years') : [];
+
+    $series = $apidata['series']??[];
+    $select_series = null!==request()->get('series') ? request()->get('series') : [];
+
+    $publisher = $apidata['publisher']??[];
+    $select_publisher = null!==request()->get('publisher') ? request()->get('publisher') : [];
+
+    $type = $apidata['type']??[];
+    $select_type = null!==request()->get('type') ? request()->get('type') : [];
+
+    $keyword = $apidata['keyword']??[];
+    $select_keyword = null!==request()->get('keyword') ? request()->get('keyword') : [];
+
 @endphp
 @extends('layouts.app')
 @section('content')
@@ -26,24 +43,44 @@
                                     value="{{ request()->get('text') ?? '' }}">
                             </div>
 
-                            <label for="txt">Year</label>
+                            {{-- <label for="txt">Year</label>
                             <div class="input-group mb-3">
                                 
                                 <input type="text" class="form-control" placeholder="From" aria-label="From">
                                 <span class="input-group-text">-</span>
                                 <input type="text" class="form-control" placeholder="To" aria-label="To">
-                            </div>
+                            </div> --}}
+
+                            <div class="mb-3">
+                              {{--  --}}
+                              <div class="accordion" id="accordionExample">
+                                  <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                      <button class="accordion-button {{null!==request()->get('years')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseYear" aria-expanded="{{null!==request()->get('years')?'true':'false'}}" aria-controls="collapseOne">
+                                        Year
+                                      </button>
+                                    </h2>
+                                    <div id="collapseYear" class="accordion-collapse collapse collapse {{null!==request()->get('years')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                      <div class="accordion-body">
+                                          {!!check_list('years[]', $years, $select_years, '')!!}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
+                                </div>
+                              {{--  --}}
+                          </div>
 
                             <div class="mb-3">
                                 {{--  --}}
                                 <div class="accordion" id="accordionExample">
                                     <div class="accordion-item">
                                       <h2 class="accordion-header" id="headingOne">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        <button class="accordion-button {{null!==request()->get('categories')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="{{null!==request()->get('categories')?'true':'false'}}" aria-controls="collapseOne">
                                           Category
                                         </button>
                                       </h2>
-                                      <div id="collapseOne" class="accordion-collapse collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                      <div id="collapseOne" class="accordion-collapse collapse collapse {{null!==request()->get('categories')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                                         <div class="accordion-body">
                                             {{-- @foreach ($category_list as $id => $label)
                                             <div class="form-check">
@@ -84,6 +121,87 @@
                                   </div>
                                 {{--  --}}
                             </div>
+
+                            <div class="mb-3">
+                              {{--  --}}
+                              <div class="accordion" id="accordionExample">
+                                  <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                      <button class="accordion-button {{null!==request()->get('series')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne1" aria-expanded="{{null!==request()->get('series')?'true':'false'}}" aria-controls="collapseOne">
+                                        Series
+                                      </button>
+                                    </h2>
+                                    <div id="collapseOne1" class="accordion-collapse collapse collapse {{null!==request()->get('series')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                      <div class="accordion-body">
+                                          {{-- {!! CategoryCheckboxTree($series, '', 'series[]', $select_series) !!} --}}
+                                          {!!check_list('series[]', $series, $select_series, '')!!}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
+                                </div>
+                              {{--  --}}
+                          </div>
+
+                          <div class="mb-3">
+                            {{--  --}}
+                            <div class="accordion" id="accordionExample">
+                                <div class="accordion-item">
+                                  <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button {{null!==request()->get('publisher')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne2" aria-expanded="{{null!==request()->get('publisher')?'true':'false'}}" aria-controls="collapseOne">
+                                      Publisher
+                                    </button>
+                                  </h2>
+                                  <div id="collapseOne2" class="accordion-collapse collapse collapse {{null!==request()->get('publisher')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        {!!check_list('publisher[]', $publisher, $select_publisher, '')!!}
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                            {{--  --}}
+                        </div>
+
+                        <div class="mb-3">
+                          {{--  --}}
+                          <div class="accordion" id="accordionExample">
+                              <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                  <button class="accordion-button {{null!==request()->get('type')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne3" aria-expanded="{{null!==request()->get('type')?'true':'false'}}" aria-controls="collapseOne">
+                                    Type
+                                  </button>
+                                </h2>
+                                <div id="collapseOne3" class="accordion-collapse collapse collapse {{null!==request()->get('type')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                  <div class="accordion-body">
+                                      {!!check_list('type[]', $type, $select_type, '')!!}
+                                  </div>
+                                </div>
+                              </div>
+                              
+                            </div>
+                          {{--  --}}
+                      </div>
+
+                    <div class="mb-3">
+                      {{--  --}}
+                      <div class="accordion" id="accordionExample">
+                          <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                              <button class="accordion-button {{null!==request()->get('keyword')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne4" aria-expanded="{{null!==request()->get('keyword')?'true':'false'}}" aria-controls="collapseOne">
+                                Keyword
+                              </button>
+                            </h2>
+                            <div id="collapseOne4" class="accordion-collapse collapse collapse {{null!==request()->get('keyword')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                              <div class="accordion-body">
+                                  {!!check_list('keyword[]', $keyword, $select_keyword, '')!!}
+                              </div>
+                            </div>
+                          </div>
+                          
+                        </div>
+                      {{--  --}}
+                  </div>
 
                               <button type="submit" class="btn btn-primary">Search</button>
                         
