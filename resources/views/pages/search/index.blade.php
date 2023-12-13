@@ -202,8 +202,11 @@
                         </div>
                       {{--  --}}
                   </div>
-
-                              <button type="submit" class="btn btn-primary">Search</button>
+                  <div class="d-flex justify-content-evenly">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                              <a class="btn btn-light" href="{{url_builder('route.front', ['search'])}}">Reset</a>
+                  </div>
+                              
                         
                     </form>
                 </div>
