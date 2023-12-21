@@ -9,9 +9,13 @@
     $translate_field = json_decode($apidata['main']['translate']);
 
     $extra = json_decode($apidata['main']['extra']);
+   
 
     $extra_fields = json_decode($apidata['main']['extra_fields']??'', true);
-    
+    usort($extra_fields, function ($item1, $item2) {
+        return $item1['extraordering'] <=> $item2['extraordering'];
+    });
+
     $imginfo = json_decode($apidata['main']['imginfo']);
     
     $img = asset('public/template/img/blog/p4.jpg');
