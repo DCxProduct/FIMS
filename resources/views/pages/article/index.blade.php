@@ -65,7 +65,7 @@
                         @if(($sub_extratype=='section' || $sub_extratype=='blog') && !empty($sub_value))
                         <div class="fims-wrapper">
                             <div class="fims-card">
-                              <a href="{{$sub_value}}">
+                              <a href="{{$sub_value}}" target="_blank">
                                 <img src="{{ $sub_image }}" alt="" />
                                 <h5>{!! html_entity_decode($sub_title)!!}</h5>
                               </a>
