@@ -38,7 +38,7 @@
                     <form method="GET" action="{{url_builder('route.front', ['search'])}}">
                         
                             <div class="form-group mb-3">
-                                <label for="txt">Search</label>
+                                <label for="txt">@lang('dev.search')</label>
                                 <input type="text" class="form-control input-sm" name="text" id="text"
                                     value="{{ request()->get('text') ?? '' }}">
                             </div>
@@ -57,7 +57,7 @@
                                   <div class="accordion-item">
                                     <h2 class="accordion-header" id="headingOne">
                                       <button class="accordion-button {{null!==request()->get('years')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseYear" aria-expanded="{{null!==request()->get('years')?'true':'false'}}" aria-controls="collapseOne">
-                                        Year
+                                        @lang('dev.year')
                                       </button>
                                     </h2>
                                     <div id="collapseYear" class="accordion-collapse collapse collapse {{null!==request()->get('years')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
@@ -77,7 +77,7 @@
                                     <div class="accordion-item">
                                       <h2 class="accordion-header" id="headingOne">
                                         <button class="accordion-button {{null!==request()->get('categories')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="{{null!==request()->get('categories')?'true':'false'}}" aria-controls="collapseOne">
-                                          Category
+                                          @lang('dev.category')
                                         </button>
                                       </h2>
                                       <div id="collapseOne" class="accordion-collapse collapse collapse {{null!==request()->get('categories')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
@@ -128,7 +128,7 @@
                                   <div class="accordion-item">
                                     <h2 class="accordion-header" id="headingOne">
                                       <button class="accordion-button {{null!==request()->get('series')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne1" aria-expanded="{{null!==request()->get('series')?'true':'false'}}" aria-controls="collapseOne">
-                                        Series
+                                        @lang('dev.series')
                                       </button>
                                     </h2>
                                     <div id="collapseOne1" class="accordion-collapse collapse collapse {{null!==request()->get('series')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
@@ -149,7 +149,7 @@
                                 <div class="accordion-item">
                                   <h2 class="accordion-header" id="headingOne">
                                     <button class="accordion-button {{null!==request()->get('publisher')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne2" aria-expanded="{{null!==request()->get('publisher')?'true':'false'}}" aria-controls="collapseOne">
-                                      Publisher
+                                      @lang('dev.publisher')
                                     </button>
                                   </h2>
                                   <div id="collapseOne2" class="accordion-collapse collapse collapse {{null!==request()->get('publisher')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
@@ -169,7 +169,7 @@
                               <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingOne">
                                   <button class="accordion-button {{null!==request()->get('type')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne3" aria-expanded="{{null!==request()->get('type')?'true':'false'}}" aria-controls="collapseOne">
-                                    Type
+                                    @lang('dev.type')
                                   </button>
                                 </h2>
                                 <div id="collapseOne3" class="accordion-collapse collapse collapse {{null!==request()->get('type')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
@@ -189,7 +189,7 @@
                           <div class="accordion-item">
                             <h2 class="accordion-header" id="headingOne">
                               <button class="accordion-button {{null!==request()->get('keyword')?'':'collapsed'}}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne4" aria-expanded="{{null!==request()->get('keyword')?'true':'false'}}" aria-controls="collapseOne">
-                                Keyword
+                                @lang('dev.keyword')
                               </button>
                             </h2>
                             <div id="collapseOne4" class="accordion-collapse collapse collapse {{null!==request()->get('keyword')?'show':''}}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
@@ -203,8 +203,8 @@
                       {{--  --}}
                   </div>
                   <div class="d-flex justify-content-evenly">
-                    <button type="submit" class="btn btn-primary">Search</button>
-                              <a class="btn btn-light" href="{{url_builder('route.front', ['search'])}}">Reset</a>
+                    <button type="submit" class="btn btn-primary">@lang('dev.search')</button>
+                              <a class="btn btn-light" href="{{url_builder('route.front', ['search'])}}">@lang('dev.reset')</a>
                   </div>
                               
                         

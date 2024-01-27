@@ -27,4 +27,12 @@ return [
     'price' => 'Price',
     'shopnow' => 'Shop Now',
     'download' => 'Download',
+    'search' => 'Search',
+    'year'=> 'Year',
+    'category'=>'Category',
+    'series' => 'Series',
+    'publisher' => 'Publisher',
+    'type'=>'Type',
+    'keyword' => 'Keyword',
+    'reset' => 'Reset'
 ];
