@@ -8,9 +8,13 @@
     $translate_field = json_decode($apidata['main']['translate']);
 
     $extra = json_decode($apidata['main']['extra']);
+   
 
     $extra_fields = json_decode($apidata['main']['extra_fields']??'', true);
-    
+    usort($extra_fields, function ($item1, $item2) {
+        return $item1['extraordering'] <=> $item2['extraordering'];
+    });
+
     $imginfo = json_decode($apidata['main']['imginfo']);
     
     $img = asset('public/template/img/blog/p4.jpg');
@@ -63,7 +67,7 @@
                         @if(($sub_extratype=='section' || $sub_extratype=='blog') && !empty($sub_value))
                         <div class="fims-wrapper">
                             <div class="fims-card">
-                              <a href="{{$sub_value}}">
+                              <a href="{{$sub_value}}" target="_blank">
                                 <img src="{{ $sub_image }}" alt="" />
                                 <h5>{!! html_entity_decode($sub_title)!!}</h5>
                               </a>

@@ -93,6 +93,37 @@ function check_select($chk_name, $arr_chk, $chked, $js_fun)
 }
 /**@endfun**/
 
+function check_list($chk_name, $arr_chk, $select, $js_fun)
+{
+	//key store as label and value as value of checkbox
+	$stm = '';
+	if (empty($arr_chk)) return $stm;
+	$i = 0;
+	foreach ($arr_chk as $label => $value) {
+		if ($label == "<br>") {
+			$stm .= "<br /><br class='line-height-10'/>";
+		}
+		elseif(empty($value)){
+			$stm .='';
+		}
+		else {
+
+			$checked="";
+	        if (in_array($value, $select))$checked="checked='checked'";
+			
+			$stm .= "<label>";
+			$stm .= "<input name='" . $chk_name . "' id='" . $chk_name . $i . "' type='checkbox' value='" . $value . "' " . $js_fun . " ".$checked." />";
+
+			$stm .= '&nbsp;' . $label; //for label
+			$stm .= "</label>";
+			$stm .= "<br style='line-height:5px' />";
+		}
+		$i += 1;
+	} //end for
+	return $stm;
+}
+/**@endfun**/
+
 /**
 	     * @param Array elements[id,parent_id,name,...]
 	     * @param Int parentId
