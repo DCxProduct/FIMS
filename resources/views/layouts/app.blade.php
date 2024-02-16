@@ -50,6 +50,8 @@
         .en {
         font-family: Arial, Helvetica, sans-serif;
         }
+
+        .muol_sizetitle{font-size:18px !important}
     </style>
 
     <!-- Google Web Fonts -->

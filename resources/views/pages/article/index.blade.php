@@ -1,7 +1,6 @@
 @php
     // dd($apidata);
     $current_lang = current_lang();
-
     $title = $apidata['main']['title'];
     $post_date = timestamp_to_onlydate($apidata['post_date'] ?? date('d-m-Y H:i'));
     $author = $apidata['main']['fullname'];
@@ -28,6 +27,9 @@
     $index_subarticle = 0;
 
     $sub_articles = $apidata['sub_articles'];
+
+    $font_title = 'display-6 ';
+    if($current_lang[0]=='km') $font_title='muol muol_sizetitle';
 @endphp
 
 @extends('layouts.app')
@@ -75,7 +77,7 @@
             </div>
             <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
                 <div class="h-100">
-                    <h1 class="display-6">{!! $title !!}</h1>
+                    <h1 class="{{$font_title}}">{!! $title !!}</h1>
                     <p>{!! html_entity_decode($translate_field->description ?? '') !!}</p>
                     @if(!empty($extra->externalurl))
                     <a class="btn btn-primary py-3 px-4" href="{{$extra->externalurl??'#'}}" target="_blank">@lang('dev.readmore')</a>
