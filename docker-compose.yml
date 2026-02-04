@@ -1,16 +1,58 @@
 services:
+  traefik:
+    image: traefik:v3.1
+    container_name: front_fims_traefik
+    restart: unless-stopped
+    command:
+      - --api.dashboard=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.email=${LETSENCRYPT_EMAIL}
+      - --certificatesresolvers.le.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.le.acme.httpchallenge=true
+      - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.routers.http-catchall.rule=HostRegexp(`{host:.+}`)"
+      - "traefik.http.routers.http-catchall.entrypoints=web"
+      - "traefik.http.routers.http-catchall.middlewares=redirect-to-https"
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: front_fims_app
-    ports:
-      - "8080:80"
+    restart: unless-stopped
     volumes:
       - ./:/var/www/html
     environment:
-      APP_ENV: local
-      APP_DEBUG: "true"
-      APP_URL: http://localhost:8080
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://${DOMAIN}
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.front-fims.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.front-fims.entrypoints=websecure"
+      - "traefik.http.routers.front-fims.tls.certresolver=le"
+      - "traefik.http.services.front-fims.loadbalancer.server.port=80"
+
+networks:
+  web:
+    name: front_fims_web
+    driver: bridge
+
+volumes:
+  traefik_letsencrypt:
