@@ -11,12 +11,8 @@ if [ ! -d vendor ]; then
   composer install --no-interaction --prefer-dist --optimize-autoloader
 fi
 
-if [ ! -f database/database.sqlite ]; then
-  touch database/database.sqlite
-fi
-
 php artisan key:generate --force --no-interaction || true
 
-chown -R www-data:www-data storage bootstrap/cache database/database.sqlite || true
+chown -R www-data:www-data storage bootstrap/cache || true
 
 exec "$@"

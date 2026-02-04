@@ -7,14 +7,13 @@ RUN apt-get update \
         git \
         unzip \
         libonig-dev \
-        libsqlite3-dev \
         libzip-dev \
     && docker-php-ext-install -j"$(nproc)" \
         bcmath \
         exif \
         mbstring \
         pdo \
-        pdo_sqlite \
+        pdo_mysql \
         zip \
     && a2enmod rewrite \
     && sed -ri -e 's!/var/www/html!/var/www/html/public!g' \
